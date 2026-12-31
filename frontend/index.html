@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HafiHub | Find Services Near You</title>
+<link rel="stylesheet" href="assets/css/style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<!-- PWA SETTINGS -->
+<link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#2563eb">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="HafiHub">
+
+<link rel="apple-touch-icon" href="assets/images/icon-192.png">
+</head>
+<body>
+
+
+    <script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', async () => {
+            try {
+                const registration =
+                    await navigator.serviceWorker.register(
+                        './service-worker.js'
+                    );
+
+                console.log(
+                    'HafiHub PWA registered:',
+                    registration.scope
+                );
+            } catch (error) {
+                console.error(
+                    'PWA registration failed:',
+                    error
+                );
+            }
+        });
+    }
+</script>
+<header class="navbar">
+    <a href="index.html" class="logo">Hafi<span>Hub</span></a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#services">Services</a>
+        <a href="login.html">Login</a>
+        <a href="register.html" class="nav-btn">Get Started</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="tagline">YOUR LOCAL SERVICE MARKETPLACE</p>
+
+        <h1>Find Trusted Services<br>
+            <span>Near You.</span>
+        </h1>
+
+        <p>
+            Discover skilled professionals around you.
+            Book services easily and safely with HafiHub.
+        </p>
+
+        <a href="#services" class="primary-btn">
+            Explore Services
+        </a>
+    </div>
+</section>
+
+<section class="services-section" id="services">
+    <h2>Explore Services</h2>
+    <p>Find the right professional for your needs.</p>
+
+    <div id="servicesContainer" class="services-grid">
+        <p>Loading services...</p>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <p>
+    © <span id="currentDate"></span>
+    Dive IMANIRIKUMWENATWE. All rights reserved.
+</p>
+
+<script>
+    document.getElementById('currentDate').textContent =
+        new Date().toLocaleDateString('en-GB', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+</script>
+
+    <div class="footer-socials">
+        <span><i class="fa-solid fa-envelope"></i> diveuno2008@gmail.com</span>
+        <span><i class="fa-brands fa-instagram"></i> divex04</span>
+        <span><i class="fa-brands fa-facebook"></i> ʬɸʬ Dïvé ʬɸʬ</span>
+    </div>
+</footer>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

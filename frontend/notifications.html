@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | HafiHub</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">Hafi<span>Hub</span></a>
+
+    <nav>
+        <a href="dashboard.html" class="nav-btn">Dashboard</a>
+        <a href="bookings.html" class="nav-btn">Bookings</a>
+        <button id="logoutBtn" class="nav-btn">Logout</button>
+    </nav>
+</header>
+
+<main class="dashboard-container">
+
+    <h1>My Notifications</h1>
+    <p>Stay updated about your HafiHub activities.</p>
+
+    <div class="dashboard-actions">
+        <button id="markAllReadBtn" class="primary-btn">
+            Mark All as Read
+        </button>
+    </div>
+
+    <p id="unreadCount">Loading notifications...</p>
+
+    <section id="notificationsList" class="services-grid">
+        <p>Loading notifications...</p>
+    </section>
+
+</main>
+
+<script src="assets/js/notifications.js"></script>
+
+</body>
+</html>

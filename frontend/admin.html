@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Panel | HafiHub</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+        Hafi<span>Hub</span>
+    </a>
+
+    <nav>
+
+        <a href="dashboard.html">Dashboard</a>
+
+        <!-- MESSAGES -->
+        <a href="messages.html" class="primary-btn">
+            💬 Messages
+            <span id="adminMessageBadge">0</span>
+        </a>
+
+        <button id="logoutBtn" class="nav-btn">
+            Logout
+        </button>
+
+    </nav>
+
+</header>
+
+
+<main class="dashboard-container">
+
+    <h1>Admin Panel</h1>
+
+    <p>Manage and monitor the HafiHub platform.</p>
+
+
+    <!-- PLATFORM OVERVIEW -->
+
+    <section class="admin-section">
+
+        <h2>Platform Overview</h2>
+
+        <div id="adminStatistics" class="services-grid">
+            <p>Loading statistics...</p>
+        </div>
+
+    </section>
+
+
+    <!-- PENDING SERVICES -->
+
+    <section class="admin-section">
+
+        <div class="admin-heading">
+
+            <h2>Pending Services</h2>
+
+            <button id="refreshBtn" class="secondary-btn">
+                Refresh
+            </button>
+
+        </div>
+
+        <p id="adminMessage" class="form-message"></p>
+
+        <div id="pendingServices" class="services-grid">
+            <p>Loading pending services...</p>
+        </div>
+
+    </section>
+
+
+    <!-- ALL BOOKINGS -->
+
+    <section class="admin-section">
+
+        <h2>All Bookings</h2>
+
+        <p>Manage and monitor bookings made by customers.</p>
+
+        <div id="adminBookings" class="services-grid">
+            <p>Loading bookings...</p>
+        </div>
+
+    </section>
+
+
+    <!-- USER MANAGEMENT -->
+
+    <section class="admin-section">
+
+        <h2>User Management</h2>
+
+        <p>View and manage HafiHub user accounts.</p>
+
+        <div id="adminUsers" class="services-grid">
+            <p>Loading users...</p>
+        </div>
+
+    </section>
+
+</main>
+
+
+<script src="assets/js/admin.js"></script>
+
+
+<!-- ADMIN MESSAGE BADGE -->
+
+<script>
+
+const MESSAGE_API = 'http://localhost:5000/api/messages';
+
+const adminToken = sessionStorage.getItem('hafihub_token');
+
+async function loadAdminMessageBadge() {
+
+    if (!adminToken) return;
+
+    try {
+
+        const response = await fetch(
+            `${MESSAGE_API}/unread-count`,
+            {
+                headers: {
+                    Authorization: `Bearer ${adminToken}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message);
+        }
+
+        const badge = document.getElementById(
+            'adminMessageBadge'
+        );
+
+        const count = Number(data.unread_count) || 0;
+
+        badge.textContent = count;
+
+        badge.style.display =
+            count > 0 ? 'inline-flex' : 'none';
+
+    } catch (error) {
+
+        console.error('Admin message badge error:', error);
+
+    }
+}
+
+loadAdminMessageBadge();
+
+setInterval(loadAdminMessageBadge, 10000);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | HafiHub</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/settings.css">
+
+    <style>
+        /* HAMBURGER MENU */
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: inherit;
+        }
+
+        .settings-nav {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                position: relative;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .settings-nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                right: 10px;
+                width: 220px;
+                padding: 15px;
+                background: white;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+                border-radius: 10px;
+                z-index: 1000;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .settings-nav.show {
+                display: flex;
+            }
+
+            .settings-nav a,
+            .settings-nav button {
+                width: 100%;
+                text-align: left;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+        Hafi<span>Hub</span>
+    </a>
+
+    <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="settingsNav"
+    >
+        ☰
+    </button>
+
+    <nav class="settings-nav" id="settingsNav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="messages.html">Messages</a>
+        <a href="settings.html">Settings</a>
+        <button id="logoutBtn" class="nav-btn">Logout</button>
+    </nav>
+
+</header>
+
+<main class="settings-container">
+
+    <div class="settings-heading">
+        <div>
+            <p class="settings-label">ACCOUNT MANAGEMENT</p>
+            <h1>Settings</h1>
+            <p>Manage your HafiHub account and preferences.</p>
+        </div>
+    </div>
+
+    <div class="settings-layout">
+
+        <!-- SETTINGS SIDEBAR -->
+        <aside class="settings-sidebar">
+
+            <button class="settings-tab active" data-section="profileSection">
+                <span>👤</span> Personal Information
+            </button>
+
+        </aside>
+
+        <!-- SETTINGS CONTENT -->
+        <section class="settings-content">
+
+            <!-- PROFILE SETTINGS -->
+            <div class="settings-section active" id="profileSection">
+
+                <div class="section-heading">
+                    <h2>Personal Information</h2>
+                    <p>Update your personal account information.</p>
+                </div>
+
+                <div class="profile-preview">
+                    <img
+                        id="settingsProfilePicture"
+                        src="assets/images/default-avatar.png"
+                        alt="Profile Picture"
+                    >
+
+                    
+                 <div class="profile-picture-upload">
+    <img
+        id="settingsProfilePicture"
+        src="assets/images/default-avatar.png"
+        alt="Profile Picture"
+    >
+
+    <label for="settingsPictureInput" class="upload-btn">
+        Change Photo
+    </label>
+
+    <input
+        type="file"
+        id="settingsPictureInput"
+        accept="image/jpeg,image/png,image/webp"
+        hidden
+    >
+
+    <p id="pictureMessage" class="form-message"></p>
+</div>
+                </div>
+
+                <p id="pictureMessage" class="form-message"></p>
+
+                <form id="profileForm">
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input
+                            type="text"
+                            id="fullName"
+                            required
+                            maxlength="100"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" readonly>
+                        <small>Email address cannot be changed here.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="Enter your phone number"
+                        >
+                    </div>
+
+                    <button type="submit" class="save-btn">
+                        Save Changes
+                    </button>
+
+                    <p id="profileMessage" class="form-message"></p>
+
+                </form>
+
+            </div>
+
+            <!-- SECURITY SETTINGS -->
+            <div class="settings-section" id="passwordSection">
+
+                <div class="section-heading">
+                    <h2>🔒 Security</h2>
+                    <p>Keep your account secure by updating your password.</p>
+                </div>
+
+                <form id="passwordForm">
+
+                    <div class="form-group">
+                        <label for="currentPassword">Current Password</label>
+                        <input
+                            type="password"
+                            id="currentPassword"
+                            placeholder="Enter current password"
+                            required
+                            autocomplete="current-password"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newPassword">New Password</label>
+                        <input
+                            type="password"
+                            id="newPassword"
+                            placeholder="Enter new password"
+                            minlength="8"
+                            required
+                            autocomplete="new-password"
+                        >
+                        <small>Password must contain at least 8 characters.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm New Password</label>
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Confirm new password"
+                            minlength="8"
+                            required
+                            autocomplete="new-password"
+                        >
+                    </div>
+
+                    <button type="submit" class="save-btn">
+                        Update Password
+                    </button>
+
+                    <p id="passwordMessage" class="form-message"></p>
+
+                </form>
+
+            </div>
+
+            <!-- BUSINESS SETTINGS -->
+            <div class="settings-section" id="businessSection">
+
+                <div class="section-heading">
+                    <h2>Business Settings</h2>
+                    <p>Manage your provider business information.</p>
+                </div>
+
+                <form id="businessForm">
+
+                    <div class="form-group">
+                        <label for="businessName">Business Name</label>
+                        <input type="text" id="businessName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="businessDescription">Description</label>
+                        <textarea
+                            id="businessDescription"
+                            rows="4"
+                            placeholder="Describe your business..."
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="province">Province</label>
+                        <input type="text" id="province">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="district">District</label>
+                        <input type="text" id="district">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sector">Sector</label>
+                        <input type="text" id="sector">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="businessAddress">Business Address</label>
+                        <input type="text" id="businessAddress">
+                    </div>
+
+                    <button type="submit" class="save-btn">
+                        Save Business Information
+                    </button>
+
+                    <p id="businessMessage" class="form-message"></p>
+
+                </form>
+
+            </div>
+
+            <!-- ACCOUNT INFORMATION -->
+            <div class="settings-section" id="accountSection">
+
+                <div class="section-heading">
+                    <h2>Account Information</h2>
+                    <p>View information about your HafiHub account.</p>
+                </div>
+
+                <div class="account-info-card">
+
+                    <div class="account-info-row">
+                        <span>Account ID</span>
+                        <strong id="accountId">-</strong>
+                    </div>
+
+                    <div class="account-info-row">
+                        <span>Account Name</span>
+                        <strong id="accountName">-</strong>
+                    </div>
+
+                    <div class="account-info-row">
+                        <span>Email</span>
+                        <strong id="accountEmail">-</strong>
+                    </div>
+
+                    <div class="account-info-row">
+                        <span>Account Role</span>
+                        <strong id="accountRole">-</strong>
+                    </div>
+
+                    <div class="account-info-row">
+                        <span>Account Status</span>
+                        <strong id="accountStatus">-</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<script src="assets/js/settings.js"></script>
+
+<script>
+    // HAMBURGER MENU
+    const menuToggle = document.getElementById('menuToggle');
+    const settingsNav = document.getElementById('settingsNav');
+
+    menuToggle.addEventListener('click', () => {
+        const isOpen = settingsNav.classList.toggle('show');
+
+        menuToggle.textContent = isOpen ? '✕' : '☰';
+        menuToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    document.addEventListener('click', (event) => {
+        if (
+            !settingsNav.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+            settingsNav.classList.remove('show');
+            menuToggle.textContent = '☰';
+            menuToggle.setAttribute('aria-expanded', 'false');
+        }
+    });
+</script>
+
+</body>
+</html>

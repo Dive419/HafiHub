@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | HafiHub</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">Hafi<span>Hub</span></a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+<main class="auth-container">
+
+    <form id="registerForm" class="auth-card">
+
+        <h1>Create Account</h1>
+        <p>Join HafiHub today.</p>
+
+        <label for="full_name">Full Name</label>
+        <input
+            type="text"
+            id="full_name"
+            name="full_name"
+            placeholder="Enter your full name"
+            required
+            maxlength="100"
+        >
+
+        <label for="email">Email Address</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            required
+            maxlength="150"
+        >
+
+        <label for="phone">Phone Number</label>
+        <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="Enter your phone number"
+            maxlength="20"
+        >
+
+        <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="At least 8 characters"
+            required
+            minlength="8"
+        >
+
+        
+<label for="role">Account Type</label>
+<select id="role" name="role" required>
+    <option value="customer">Customer</option>
+    <option value="provider">Service Provider</option>
+</select>
+
+<!-- BUSINESS NAME -->
+<div id="businessNameGroup" style="display: none;">
+    <label for="business_name">Business Name</label>
+    <input
+        type="text"
+        id="business_name"
+        name="business_name"
+        placeholder="Enter your business name"
+        maxlength="150"
+    >
+</div>
+
+
+        <button type="submit" class="primary-btn">
+            Create Account
+        </button>
+
+        <p id="registerMessage" class="form-message"></p>
+
+        <p class="auth-link">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+
+    </form>
+
+</main>
+
+<script src="assets/js/auth.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Messages | HafiHub</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/messages.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">
+        Hafi<span>Hub</span>
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="messages.html" class="active">
+            Messages <span id="navUnreadCount"></span>
+        </a>
+        <a href="#" id="logoutBtn">Logout</a>
+    </nav>
+</header>
+
+<main class="messages-container">
+
+    <section class="chat-app">
+
+        <!-- CONTACTS SIDEBAR -->
+
+        <aside class="contacts-sidebar">
+
+            <div class="contacts-header">
+                <h2>Messages</h2>
+                <span id="totalContacts">0 contacts</span>
+            </div>
+
+            <div class="contacts-search">
+                <input
+                    type="search"
+                    id="contactSearch"
+                    placeholder="Search people..."
+                >
+            </div>
+
+            <div id="contactsList" class="contacts-list">
+                <p class="loading-text">Loading contacts...</p>
+            </div>
+
+        </aside>
+
+
+        <!-- CHAT AREA -->
+
+        <section class="chat-area">
+
+            <div id="emptyChat" class="empty-chat">
+                <div class="empty-chat-icon">💬</div>
+
+                <h2>Your Messages</h2>
+
+                <p>
+                    Select someone from your contacts
+                    to start a conversation.
+                </p>
+            </div>
+
+
+            <div id="activeChat" class="active-chat hidden">
+
+                <!-- CHAT HEADER -->
+
+                <div class="chat-header">
+
+                    <div class="chat-user-info">
+
+                        <div class="user-avatar" id="chatAvatar">
+                            U
+                        </div>
+
+                        <div>
+                            <h3 id="chatUserName">User</h3>
+                            <span id="chatUserRole">Customer</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CHAT MESSAGES -->
+
+                <div id="chatMessages" class="chat-messages">
+
+                    <p class="loading-text">
+                        Loading messages...
+                    </p>
+
+                </div>
+
+
+                <!-- MESSAGE FORM -->
+
+                <form id="messageForm" class="message-form">
+
+                    <input
+                        type="text"
+                        id="messageInput"
+                        placeholder="Write a message..."
+                        maxlength="5000"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" id="sendMessageBtn">
+                        Send
+                    </button>
+
+                </form>
+
+                <p id="messageStatus" class="message-status"></p>
+
+            </div>
+
+        </section>
+
+    </section>
+
+</main>
+
+<script src="assets/js/messages.js"></script>
+
+</body>
+</html>
