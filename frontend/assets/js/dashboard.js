@@ -38,7 +38,7 @@ const dashboardDescription = document.getElementById('dashboardDescription');
 
 if (welcomeUser) {
     welcomeUser.textContent =
-        `Welcome, ${user.full_name || user.name || 'User'}`;
+        `Welcome ${user.full_name || user.name || 'User'}`;
 }
 
 // ======================================

@@ -9,7 +9,7 @@
     "dev": "nodemon server.js"
   },
   "keywords": [],
-  "author": "",
+  "author": "Divex",
   "license": "ISC",
   "dependencies": {
     "bcryptjs": "^3.0.3",

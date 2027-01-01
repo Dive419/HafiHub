@@ -5,14 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Dashboard | HafiHub</title>
-    <link
-    rel="icon"
-    type="image/png"
-    href="assets/images/favicon.png"
->
-
+     <link rel="icon" type="image" href="assets/images/icon.png">
     <link rel="stylesheet" href="assets/css/style.css">
-
+    
     <style>
         .profile-card {
             display: flex;
@@ -143,26 +138,9 @@
 
     <nav class="dashboard-nav" id="dashboardNav">
 
-        <span id="welcomeUser">Welcome!</span>
+        <span id="welcomeUser">Welcome</span>
 
-        <a href="bookings.html" class="nav-btn">
-            My Bookings
-        </a>
-
-        <a href="notifications.html" class="primary-btn">
-            Notifications
-            <span id="notificationBadge"></span>
-        </a>
-
-        <a href="my-services.html" class="primary-btn">
-            My Services
-        </a>
-
-        <a href="messages.html" class="primary-btn messages-action">
-            Messages
-            <span id="dashboardUnreadCount"></span>
-        </a>
-
+       
         <button id="logoutBtn" class="nav-btn">
             Logout
         </button><br><br>
@@ -180,38 +158,10 @@
     <h1 id="dashboardTitle">My Dashboard</h1>
 
     <!-- PROFILE PICTURE -->
-    <section class="profile-card">
 
-        <img
-            id="profilePicture"
-            class="profile-picture"
-            src="assets/images/default-avatar.png"
-            alt="Profile Picture"
-        >
 
-        <div class="profile-info">
-
-            <h2 id="profileName">Loading...</h2>
-
-            <p id="profileEmail"></p>
-
-            <p id="profileRole"></p>
-
-            <label for="profilePictureInput" class="change-photo-btn">
-                Change Photo
-            </label>
-
-            <input
-                type="file"
-                id="profilePictureInput"
-                accept="image/png,image/jpeg,image/webp"
-            >
-
-            <p id="profileMessage"></p>
-
-        </div>
-
-    </section>
+   <!--Hano-->
+   
 
     <!-- DASHBOARD ACTIONS -->
     <div class="dashboard-actions" id="dashboardActions">
@@ -233,9 +183,7 @@
     </p>
 
     <!-- STATISTICS -->
-    <div id="dashboardStats" class="services-grid">
-        <p>Loading dashboard...</p>
-    </div>
+
 
     <!-- RECENT BOOKINGS -->
     <section class="dashboard-content">
