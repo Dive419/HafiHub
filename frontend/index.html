@@ -1,69 +1,76 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>HafiHub | Local Services Marketplace</title>
-        <link rel="icon" type="image" href="assets/images/icon.png">
-<link rel="stylesheet" href="assets/css/style.css">
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="icon" type="image/png" href="assets/images/icon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
 
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-<!-- PWA SETTINGS -->
-<link rel="manifest" href="manifest.json">
+    <!-- PWA SETTINGS -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
 
-<meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="HafiHub">
 
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="HafiHub">
-
-<link rel="apple-touch-icon" href="assets/images/icon-192.png">
+    <link rel="apple-touch-icon" href="assets/images/icon-192.png">
 </head>
+
 <body>
 
+<!-- SERVICE WORKER -->
+<script>
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', async () => {
+        try {
+            const registration =
+                await navigator.serviceWorker.register('./service-worker.js');
 
-    <script>
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', async () => {
-            try {
-                const registration =
-                    await navigator.serviceWorker.register(
-                        './service-worker.js'
-                    );
-
-                console.log(
-                    'HafiHub PWA registered:',
-                    registration.scope
-                );
-            } catch (error) {
-                console.error(
-                    'PWA registration failed:',
-                    error
-                );
-            }
-        });
-    }
+            console.log('HafiHub PWA registered:', registration.scope);
+        } catch (error) {
+            console.error('PWA registration failed:', error);
+        }
+    });
+}
 </script>
+
+<!-- HEADER -->
 <header class="navbar">
-    <a href="index.html" class="logo">Hafi<span>Hub</span></a>
+
+    <a href="index.html" class="logo">
+        Hafi<span>Hub</span>
+    </a>
 
     <nav>
         <a href="index.html">Home</a>
         <a href="#services">Services</a>
         <a href="login.html">Login</a>
         <a href="register.html" class="nav-btn">Get Started</a>
+
+        <button id="installAppBtn" class="nav-btn" hidden>
+            <i class="fa-solid fa-download"></i>
+            Install App
+        </button>
     </nav>
+
 </header>
 
+<!-- HERO -->
 <section class="hero">
+
     <div class="hero-content">
+
         <p class="tagline">YOUR LOCAL SERVICE MARKETPLACE</p>
 
-        <h1>Find Trusted Services<br>
+        <h1>
+            Find Trusted Services<br>
             <span>Near You.</span>
         </h1>
 
@@ -75,40 +82,108 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
         <a href="#services" class="primary-btn">
             Explore Services
         </a>
+
     </div>
+
 </section>
 
+<!-- SERVICES -->
 <section class="services-section" id="services">
+
     <h2>Explore Services</h2>
+
     <p>Find the right professional for your needs.</p>
 
     <div id="servicesContainer" class="services-grid">
         <p>Loading services...</p>
     </div>
+
 </section>
 
+<!-- FOOTER -->
 <footer class="site-footer">
-    <p>
-    © <span id="currentDate"></span>
-    Dive IMANIRIKUMWENATWE. All rights reserved.
-</p>
 
-<script>
-    document.getElementById('currentDate').textContent =
-        new Date().toLocaleDateString('en-GB', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric'
-        });
-</script>
+    <p>
+        © <span id="currentDate"></span>
+        Dive IMANIRIKUMWENATWE. All rights reserved.
+    </p>
 
     <div class="footer-socials">
-        <span><i class="fa-solid fa-envelope"></i> diveuno2008@gmail.com</span>
-        <span><i class="fa-brands fa-instagram"></i> divex04</span>
-        <span><i class="fa-brands fa-facebook"></i> ʬɸʬ Dïvé ʬɸʬ</span>
+
+        <span>
+            <i class="fa-solid fa-envelope"></i>
+            diveuno2008@gmail.com
+        </span>
+
+        <span>
+            <i class="fa-brands fa-instagram"></i>
+            divex04
+        </span>
+
+        <span>
+            <i class="fa-brands fa-facebook"></i>
+            ʬɸʬ Dïvé ʬɸʬ
+        </span>
+
     </div>
+
 </footer>
 
+<!-- CURRENT DATE -->
+<script>
+document.getElementById('currentDate').textContent =
+    new Date().toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+    });
+</script>
+
+<!-- PWA INSTALL -->
+<script>
+let deferredInstallPrompt = null;
+
+const installButton = document.getElementById('installAppBtn');
+
+window.addEventListener('beforeinstallprompt', (event) => {
+
+    event.preventDefault();
+
+    deferredInstallPrompt = event;
+
+    installButton.hidden = false;
+
+});
+
+installButton.addEventListener('click', async () => {
+
+    if (!deferredInstallPrompt) {
+        alert('Use your browser menu to install HafiHub.');
+        return;
+    }
+
+    deferredInstallPrompt.prompt();
+
+    const result = await deferredInstallPrompt.userChoice;
+
+    console.log('Install result:', result.outcome);
+
+    deferredInstallPrompt = null;
+
+    installButton.hidden = true;
+
+});
+
+window.addEventListener('appinstalled', () => {
+
+    installButton.hidden = true;
+
+    console.log('HafiHub installed successfully!');
+
+});
+</script>
+
 <script src="assets/js/app.js"></script>
+
 </body>
 </html>
