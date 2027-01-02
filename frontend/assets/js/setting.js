@@ -1,5 +1,5 @@
-const API_URL = 'http://localhost:5000/api';
-const SERVER_URL = 'http://localhost:5000';
+const API_URL = 'https://hafihub-service.onrender.com/api';
+const SERVER_URL = 'https://hafihub-service.onrender.com';
 
 const token = sessionStorage.getItem('hafihub_token');
 
