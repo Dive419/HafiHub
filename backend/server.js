@@ -1,7 +1,8 @@
-
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import helmet from 'helmet';
+import rateLimit from 'express-rate-limit';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -24,23 +25,49 @@ const app = express();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// MIDDLEWARE
+// BASIC SECURITY
+app.disable('x-powered-by');
+app.use(helmet());
+
+// CORS
+const allowedOrigins = [
+    'http://localhost:5500',
+    'http://127.0.0.1:5500',
+    'http://localhost',
+    'http://127.0.0.1',
+    'https://hafihub-online.onrender.com'
+];
+
 app.use(cors({
-    origin: [
-        'http://localhost:5500',
-        'http://127.0.0.1:5500',
-        'http://localhost',
-        'http://127.0.0.1',
-        'https://hafihub-online.onrender.com'
-    ],
+    origin: allowedOrigins,
     credentials: true
 }));
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+// REQUEST BODY LIMITS
+app.use(express.json({ limit: '1mb' }));
+app.use(express.urlencoded({
+    extended: true,
+    limit: '1mb'
+}));
+
+// GENERAL API RATE LIMIT
+const generalLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 300,
+    standardHeaders: 'draft-8',
+    legacyHeaders: false,
+    message: {
+        success: false,
+        message: 'Too many requests. Please try again later.'
+    }
+});
+
+app.use('/api/', generalLimiter);
 
 // SERVE UPLOADED FILES
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+app.use('/uploads', express.static(
+    path.join(__dirname, 'uploads')
+));
 
 // HOME
 app.get('/', (req, res) => {
@@ -96,10 +123,6 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/messages', messageRoutes);
 app.use('/api/users', userRoutes);
-app.use(
-    '/uploads',
-    express.static(path.join(__dirname, 'uploads'))
-);
 
 // 404 HANDLER
 app.use((req, res) => {
@@ -123,5 +146,5 @@ app.use((err, req, res, next) => {
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-    console.log(`HafiHub API running on http://localhost:${PORT}`);
+    console.log(`HafiHub API running on port ${PORT}`);
 });

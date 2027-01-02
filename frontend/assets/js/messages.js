@@ -1,4 +1,3 @@
-
 const API_URL = 'https://hafihub-service.onrender.com/api';
 
 const token = sessionStorage.getItem('hafihub_token');
@@ -6,6 +5,7 @@ const token = sessionStorage.getItem('hafihub_token');
 let currentUser = null;
 let contacts = [];
 let selectedUserId = null;
+let refreshTimer = null;
 
 try {
     currentUser = JSON.parse(
@@ -15,6 +15,7 @@ try {
     currentUser = null;
 }
 
+// DOM ELEMENTS
 const contactsList = document.getElementById('contactsList');
 const contactSearch = document.getElementById('contactSearch');
 const chatMessages = document.getElementById('chatMessages');
@@ -25,13 +26,11 @@ const messageInput = document.getElementById('messageInput');
 const messageStatus = document.getElementById('messageStatus');
 
 // AUTHENTICATION
-
 if (!token || !currentUser) {
     window.location.href = 'login.html';
 }
 
 // API REQUEST
-
 async function apiRequest(endpoint, options = {}) {
     const response = await fetch(`${API_URL}${endpoint}`, {
         ...options,
@@ -42,7 +41,21 @@ async function apiRequest(endpoint, options = {}) {
         }
     });
 
-    const data = await response.json();
+    let data;
+
+    try {
+        data = await response.json();
+    } catch {
+        throw new Error('Invalid server response.');
+    }
+
+    if (response.status === 401) {
+        sessionStorage.removeItem('hafihub_token');
+        sessionStorage.removeItem('hafihub_user');
+        window.location.href = 'login.html';
+
+        throw new Error('Session expired. Please login again.');
+    }
 
     if (!response.ok) {
         throw new Error(data.message || 'Something went wrong.');
@@ -52,10 +65,9 @@ async function apiRequest(endpoint, options = {}) {
 }
 
 // LOAD CONTACTS
-
 async function loadContacts() {
     try {
-        const data = await apiRequest('/contacts');
+        const data = await apiRequest('/messages/contacts');
 
         contacts = data.users || [];
 
@@ -64,16 +76,13 @@ async function loadContacts() {
 
         renderContacts(contacts);
 
-        loadUnreadCount();
-
     } catch (error) {
         contactsList.textContent = error.message;
+        console.error('Load contacts:', error);
     }
 }
 
 // DISPLAY CONTACTS
-
-
 function renderContacts(users) {
     contactsList.innerHTML = '';
 
@@ -84,7 +93,6 @@ function renderContacts(users) {
 
     users.forEach(user => {
         const item = document.createElement('div');
-
         item.className = 'contact-item';
 
         if (Number(user.id) === Number(selectedUserId)) {
@@ -93,41 +101,29 @@ function renderContacts(users) {
 
         const avatar = document.createElement('div');
         avatar.className = 'user-avatar';
-        avatar.textContent = user.full_name.charAt(0).toUpperCase();
+        avatar.textContent =
+            (user.full_name || 'U').charAt(0).toUpperCase();
 
         const details = document.createElement('div');
         details.className = 'contact-details';
 
         const name = document.createElement('h4');
-        name.textContent = user.full_name;
+        name.textContent = user.full_name || 'Unknown user';
 
         const preview = document.createElement('p');
-        preview.textContent = user.last_message || user.email;
+        preview.textContent = user.last_message || user.email || '';
 
         const role = document.createElement('span');
         role.className = 'contact-role';
-        role.textContent = user.role;
+        role.textContent = user.role || 'User';
 
-        // ONLINE / OFFLINE STATUS
         const status = document.createElement('div');
 
-        if (isUserOnline(user.last_seen)) {
-            status.className = 'online-status';
-
-            const dot = document.createElement('span');
-            dot.className = 'online-dot';
-
-            const label = document.createElement('span');
-            label.textContent = 'Online';
-
-            status.append(dot, label);
-        } else {
-            status.className = 'offline-status';
-            status.textContent = 'Offline';
-        }
+        // Backend currently does not return last_seen.
+        status.className = 'offline-status';
+        status.textContent = 'Offline';
 
         details.append(name, preview, role, status);
-
         item.append(avatar, details);
 
         if (Number(user.unread_count) > 0) {
@@ -145,19 +141,7 @@ function renderContacts(users) {
     });
 }
 
-// CHECK ONLINE STATUS
-function isUserOnline(lastSeen) {
-    if (!lastSeen) return false;
-
-    const lastSeenTime = new Date(lastSeen).getTime();
-
-    if (Number.isNaN(lastSeenTime)) return false;
-
-    return (Date.now() - lastSeenTime) <= 60000;
-}
-
 // OPEN CONVERSATION
-
 async function openConversation(user) {
     selectedUserId = Number(user.id);
 
@@ -177,6 +161,9 @@ async function openConversation(user) {
         contacts.filter(item =>
             item.full_name.toLowerCase().includes(
                 contactSearch.value.toLowerCase()
+            ) ||
+            item.role.toLowerCase().includes(
+                contactSearch.value.toLowerCase()
             )
         )
     );
@@ -186,19 +173,19 @@ async function openConversation(user) {
     messageInput.focus();
 }
 
-// LOAD MESSAGES
-
+// LOAD CONVERSATION
 async function loadConversation() {
     if (!selectedUserId) return;
 
     try {
-        const data = await apiRequest(`/${selectedUserId}`);
+        const data = await apiRequest(
+            `/messages/${selectedUserId}`
+        );
 
         chatMessages.innerHTML = '';
 
-        data.messages.forEach(message => {
+        (data.messages || []).forEach(message => {
             const bubble = document.createElement('div');
-
             bubble.className = 'message-bubble';
 
             const isSent =
@@ -219,26 +206,25 @@ async function loadConversation() {
             ).toLocaleString();
 
             bubble.append(content, time);
-
             chatMessages.appendChild(bubble);
         });
 
         chatMessages.scrollTop = chatMessages.scrollHeight;
 
-        await apiRequest(`/${selectedUserId}/read`, {
-            method: 'PUT'
-        });
+        await apiRequest(
+            `/messages/${selectedUserId}/read`,
+            { method: 'PUT' }
+        );
 
-        loadContacts();
         loadUnreadCount();
 
     } catch (error) {
         chatMessages.textContent = error.message;
+        console.error('Load conversation:', error);
     }
 }
 
 // SEND MESSAGE
-
 messageForm.addEventListener('submit', async event => {
     event.preventDefault();
 
@@ -252,7 +238,7 @@ messageForm.addEventListener('submit', async event => {
     messageStatus.textContent = 'Sending...';
 
     try {
-        await apiRequest('/send', {
+        await apiRequest('/messages/send', {
             method: 'POST',
             body: JSON.stringify({
                 receiver_id: selectedUserId,
@@ -261,10 +247,10 @@ messageForm.addEventListener('submit', async event => {
         });
 
         messageInput.value = '';
-
         messageStatus.textContent = '';
 
         await loadConversation();
+        await loadContacts();
 
     } catch (error) {
         messageStatus.textContent = error.message;
@@ -274,7 +260,6 @@ messageForm.addEventListener('submit', async event => {
 });
 
 // SEARCH CONTACTS
-
 contactSearch.addEventListener('input', () => {
     const search = contactSearch.value.toLowerCase();
 
@@ -287,41 +272,48 @@ contactSearch.addEventListener('input', () => {
 });
 
 // UNREAD COUNT
-
 async function loadUnreadCount() {
     try {
-        const data = await apiRequest('/unread-count');
+        const data = await apiRequest('/messages/unread-count');
 
         document.getElementById('navUnreadCount').textContent =
-            data.unread_count > 0
+            Number(data.unread_count) > 0
                 ? `(${data.unread_count})`
                 : '';
 
     } catch (error) {
-        console.error(error);
+        console.error('Unread count:', error);
     }
 }
 
 // LOGOUT
+const logoutBtn = document.getElementById('logoutBtn');
 
-document.getElementById('logoutBtn').addEventListener('click', event => {
-    event.preventDefault();
+if (logoutBtn) {
+    logoutBtn.addEventListener('click', event => {
+        event.preventDefault();
 
-    sessionStorage.removeItem('hafihub_token');
-    sessionStorage.removeItem('hafihub_user');
+        sessionStorage.removeItem('hafihub_token');
+        sessionStorage.removeItem('hafihub_user');
 
-    window.location.href = 'login.html';
-});
+        window.location.href = 'login.html';
+    });
+}
 
-// REFRESH MESSAGES
+// INITIAL LOAD
+async function initializeMessages() {
+    await loadContacts();
+    await loadUnreadCount();
+}
 
-loadContacts();
+initializeMessages();
 
-setInterval(() => {
-    loadContacts();
-    loadUnreadCount();
+// AUTO REFRESH
+refreshTimer = setInterval(async () => {
+    await loadContacts();
+    await loadUnreadCount();
 
     if (selectedUserId) {
-        loadConversation();
+        await loadConversation();
     }
 }, 10000);
