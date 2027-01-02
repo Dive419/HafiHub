@@ -15,7 +15,6 @@ try {
     currentUser = null;
 }
 
-// DOM ELEMENTS
 const contactsList = document.getElementById('contactsList');
 const contactSearch = document.getElementById('contactSearch');
 const chatMessages = document.getElementById('chatMessages');
@@ -25,7 +24,9 @@ const messageForm = document.getElementById('messageForm');
 const messageInput = document.getElementById('messageInput');
 const messageStatus = document.getElementById('messageStatus');
 
-// AUTHENTICATION
+const chatApp = document.querySelector('.chat-app');
+const backButton = document.getElementById('backToContacts');
+
 if (!token || !currentUser) {
     window.location.href = 'login.html';
 }
@@ -53,8 +54,7 @@ async function apiRequest(endpoint, options = {}) {
         sessionStorage.removeItem('hafihub_token');
         sessionStorage.removeItem('hafihub_user');
         window.location.href = 'login.html';
-
-        throw new Error('Session expired. Please login again.');
+        throw new Error('Session expired.');
     }
 
     if (!response.ok) {
@@ -74,11 +74,18 @@ async function loadContacts() {
         document.getElementById('totalContacts').textContent =
             `${contacts.length} contacts`;
 
-        renderContacts(contacts);
+        const search = contactSearch.value.toLowerCase();
+
+        renderContacts(
+            contacts.filter(user =>
+                (user.full_name || '').toLowerCase().includes(search) ||
+                (user.role || '').toLowerCase().includes(search)
+            )
+        );
 
     } catch (error) {
         contactsList.textContent = error.message;
-        console.error('Load contacts:', error);
+        console.error(error);
     }
 }
 
@@ -118,8 +125,6 @@ function renderContacts(users) {
         role.textContent = user.role || 'User';
 
         const status = document.createElement('div');
-
-        // Backend currently does not return last_seen.
         status.className = 'offline-status';
         status.textContent = 'Offline';
 
@@ -148,21 +153,26 @@ async function openConversation(user) {
     emptyChat.classList.add('hidden');
     activeChat.classList.remove('hidden');
 
+    // Open full chat on mobile
+    if (chatApp) {
+        chatApp.classList.add('chat-open');
+    }
+
     document.getElementById('chatUserName').textContent =
-        user.full_name;
+        user.full_name || 'User';
 
     document.getElementById('chatUserRole').textContent =
-        user.role;
+        user.role || 'User';
 
     document.getElementById('chatAvatar').textContent =
-        user.full_name.charAt(0).toUpperCase();
+        (user.full_name || 'U').charAt(0).toUpperCase();
 
     renderContacts(
         contacts.filter(item =>
-            item.full_name.toLowerCase().includes(
+            (item.full_name || '').toLowerCase().includes(
                 contactSearch.value.toLowerCase()
             ) ||
-            item.role.toLowerCase().includes(
+            (item.role || '').toLowerCase().includes(
                 contactSearch.value.toLowerCase()
             )
         )
@@ -173,14 +183,25 @@ async function openConversation(user) {
     messageInput.focus();
 }
 
+// BACK TO CONTACTS
+if (backButton) {
+    backButton.addEventListener('click', () => {
+        chatApp.classList.remove('chat-open');
+    });
+}
+
 // LOAD CONVERSATION
 async function loadConversation() {
     if (!selectedUserId) return;
 
+    const conversationUserId = selectedUserId;
+
     try {
         const data = await apiRequest(
-            `/messages/${selectedUserId}`
+            `/messages/${conversationUserId}`
         );
+
+        if (Number(selectedUserId) !== conversationUserId) return;
 
         chatMessages.innerHTML = '';
 
@@ -191,16 +212,13 @@ async function loadConversation() {
             const isSent =
                 Number(message.sender_id) === Number(currentUser.id);
 
-            bubble.classList.add(
-                isSent ? 'sent' : 'received'
-            );
+            bubble.classList.add(isSent ? 'sent' : 'received');
 
             const content = document.createElement('div');
             content.textContent = message.message;
 
             const time = document.createElement('span');
             time.className = 'message-time';
-
             time.textContent = new Date(
                 message.created_at
             ).toLocaleString();
@@ -212,15 +230,15 @@ async function loadConversation() {
         chatMessages.scrollTop = chatMessages.scrollHeight;
 
         await apiRequest(
-            `/messages/${selectedUserId}/read`,
+            `/messages/${conversationUserId}/read`,
             { method: 'PUT' }
         );
 
         loadUnreadCount();
 
     } catch (error) {
-        chatMessages.textContent = error.message;
         console.error('Load conversation:', error);
+        chatMessages.textContent = error.message;
     }
 }
 
@@ -259,16 +277,16 @@ messageForm.addEventListener('submit', async event => {
     }
 });
 
-// SEARCH CONTACTS
+// SEARCH
 contactSearch.addEventListener('input', () => {
     const search = contactSearch.value.toLowerCase();
 
-    const filtered = contacts.filter(user =>
-        user.full_name.toLowerCase().includes(search) ||
-        user.role.toLowerCase().includes(search)
+    renderContacts(
+        contacts.filter(user =>
+            (user.full_name || '').toLowerCase().includes(search) ||
+            (user.role || '').toLowerCase().includes(search)
+        )
     );
-
-    renderContacts(filtered);
 });
 
 // UNREAD COUNT
@@ -282,7 +300,7 @@ async function loadUnreadCount() {
                 : '';
 
     } catch (error) {
-        console.error('Unread count:', error);
+        console.error(error);
     }
 }
 

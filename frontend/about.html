@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About HafiHub | How It Works</title>
+    <link rel="icon" type="image/png" href="assets/images/icon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f8fafc;
+            color: #1e293b;
+            font-family: Arial, sans-serif;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+            color: white;
+            padding: 75px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin: 0 0 18px;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        .section {
+            max-width: 1150px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            color: #1d4ed8;
+        }
+
+        .section-title p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(0,0,0,.04);
+        }
+
+        .card .icon {
+            font-size: 38px;
+        }
+
+        .card h3 {
+            color: #1d4ed8;
+        }
+
+        .card p {
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .step {
+            display: flex;
+            gap: 15px;
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .number {
+            background: #2563eb;
+            color: white;
+            min-width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        .step h3 {
+            margin-top: 0;
+        }
+
+        .step p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .cta {
+            text-align: center;
+            background: #eff6ff;
+            padding: 55px 20px;
+        }
+
+        .cta h2 {
+            color: #1d4ed8;
+        }
+
+        .cta p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .cta a {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            margin: 10px 5px;
+        }
+
+        .cta a:hover {
+            background: #1d4ed8;
+        }
+
+        footer {
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media(max-width: 750px) {
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .cards,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                margin: 35px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">
+        Hafi<span>Hub</span>
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+    <h1>Welcome to HafiHub</h1>
+
+    <p>
+        Your trusted local services marketplace.
+        Discover service providers, find the services you need,
+        communicate with providers and book services easily.
+    </p>
+</section>
+
+<!-- IMPORTANCE -->
+
+<section class="section">
+
+    <div class="section-title">
+        <h2>Why HafiHub?</h2>
+
+        <p>
+            HafiHub connects people who need services with
+            people who provide them.
+        </p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🔎</div>
+            <h3>Find Services Easily</h3>
+            <p>
+                Customers can discover different local services
+                without spending too much time searching.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💼</div>
+            <h3>Grow Your Business</h3>
+            <p>
+                Service providers can publish their services
+                and reach more potential customers.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💬</div>
+            <h3>Easy Communication</h3>
+            <p>
+                Customers and providers can communicate
+                through the messaging system.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📅</div>
+            <h3>Simple Booking</h3>
+            <p>
+                Customers can request services and providers
+                can manage their booking requests.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔔</div>
+            <h3>Notifications</h3>
+            <p>
+                Receive notifications about important
+                activities and booking updates.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⭐</div>
+            <h3>Customer Reviews</h3>
+            <p>
+                Customers can share feedback about completed
+                bookings to help others make informed decisions.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CUSTOMER GUIDE -->
+
+<section class="section">
+
+    <div class="section-title">
+        <h2>How Customers Use HafiHub</h2>
+        <p>Follow these simple steps to find and book a service.</p>
+    </div>
+
+    <div class="steps">
+
+        <div class="step">
+            <div class="number">1</div>
+            <div>
+                <h3>Create an Account</h3>
+                <p>Register and choose the Customer account type.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="number">2</div>
+            <div>
+                <h3>Search for Services</h3>
+                <p>Explore available services and find what you need.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="number">3</div>
+            <div>
+                <h3>View Service Details</h3>
+                <p>Check the description, price and provider information.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="number">4</div>
+            <div>
+                <h3>Book a Service</h3>
+                <p>Submit your booking request with the required details.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="number">5</div>
+            <div>
+                <h3>Communicate</h3>
+                <p>Use Messages to communicate with the service provider.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="number">6</div>
+            <div>
+                <h3>Review the Service</h3>
+                <p>After completing your booking, share your experience.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROVIDER GUIDE -->
+
+<section class="section">
+
+    <div class="section-title">
+        <h2>How Service Providers Use HafiHub</h2>
+        <p>Showcase your services and connect with customers.</p>
+    </div>
+
+    <div class="steps">
+
+        <div class="step">
+            <div class="number">1</div>
+            <div>
+                <h3>Register as a Provider</h3>
+                <p>Create an account and provide your business information.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="number">2</div>
+            <div>
+                <h3>Add Your Services</h3>
+                <p>Publish your services with descriptions, prices and location.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="number">3</div>
+            <div>
+                <h3>Wait for Approval</h3>
+                <p>Your submitted services are reviewed by the administrator.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="number">4</div>
+            <div>
+                <h3>Manage Bookings</h3>
+                <p>View customer requests and manage booking statuses.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="number">5</div>
+            <div>
+                <h3>Communicate with Customers</h3>
+                <p>Answer customer questions through Messages.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="number">6</div>
+            <div>
+                <h3>Grow Your Business</h3>
+                <p>Manage your services and build your reputation through customer feedback.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ADMIN -->
+
+<section class="section">
+
+    <div class="section-title">
+        <h2>How HafiHub Administrators Work</h2>
+        <p>Administrators help manage and monitor the platform.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">👥</div>
+            <h3>Manage Users</h3>
+            <p>View and manage platform accounts.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📋</div>
+            <h3>Review Services</h3>
+            <p>Review submitted services and manage approval decisions.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📊</div>
+            <h3>Monitor Activities</h3>
+            <p>Monitor bookings and other platform activities.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+    <h2>Start Using HafiHub Today!</h2>
+
+    <p>
+        Find local services or showcase your business
+        through one convenient platform.
+    </p>
+
+    <a href="register.html">Create Account</a>
+    <a href="login.html">Login</a>
+</section>
+
+<footer>
+    <p>&copy; 2027 HafiHub. All Rights Reserved.</p>
+    <p>Connecting Customers with Local Service Providers.</p>
+</footer>
+
+</body>
+</html>
